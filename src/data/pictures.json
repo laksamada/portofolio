@@ -78,5 +78,13 @@
     "detailAlt": "A block of 1,357 small mannequin tiles that were kept, above five rows of 295 tiles that were taken out of the original 1,652. Orange tiles, copies of pictures filed under more than one class, fill most of the removed rows.",
     "detailCaption": "Each tile is one training image, and orange marks every copy of the 132 pictures that were filed under more than one class.",
     "credit": "Photo by Phillip Pessar on [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vintage_Mannequin_Head_-_Miami_Florida_2022.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), background removed."
+  },
+  {
+    "id": "ocr",
+    "tone": "#6b4408",
+    "coverAlt": "An example payment receipt with the amount, date, note and transaction ID highlighted, and the values read from it beside it.",
+    "detailAlt": "Four rows of 29 small receipts. GPT-5.4 nano got every checked field right on 6, Gemini 3.5 Flash Lite 28, GPT-5.4 mini 28 and Datalab Turbo 25.",
+    "detailCaption": "Four of the models the team compared. Two of them got every checked field right on 28 of 29 receipts, and the team used the cheaper one.",
+    "credit": "Drawn for this page. The receipt is invented, not a real payment."
   }
 ]
