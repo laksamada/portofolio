@@ -60,12 +60,13 @@ export async function initKeys(root: HTMLElement, tools: Tool[], panel: HTMLElem
       g.scale(8, 8);
       g.fill(new Path2D(tool.path));
     } else {
-      const word = tool.word ?? tool.name;
+      const lines = (tool.word ?? tool.name).split('|'); // a long name takes two lines
       g.font = '650 100px "Mona Sans Variable", sans-serif';
-      g.font = `650 ${Math.min(84, (100 * 186) / g.measureText(word).width)}px "Mona Sans Variable", sans-serif`;
+      const size = Math.min(84, (100 * 186) / Math.max(...lines.map((l) => g.measureText(l).width)));
+      g.font = `650 ${size}px "Mona Sans Variable", sans-serif`;
       g.textAlign = 'center';
       g.textBaseline = 'middle';
-      g.fillText(word, 96, 100);
+      lines.forEach((l, i) => g.fillText(l, 96, 100 + (i - (lines.length - 1) / 2) * size * 0.95));
     }
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
@@ -173,6 +174,10 @@ export async function initKeys(root: HTMLElement, tools: Tool[], panel: HTMLElem
       const li = document.createElement('li');
       const a = document.createElement('a');
       a.href = u.href;
+      if (/^https:/.test(u.href)) {
+        a.target = '_blank';
+        a.rel = 'noopener';
+      }
       const b = document.createElement('b');
       b.textContent = u.title;
       const s = document.createElement('span');
@@ -181,7 +186,7 @@ export async function initKeys(root: HTMLElement, tools: Tool[], panel: HTMLElem
       li.append(a);
       ul.append(li);
     }
-    parts.push(ul);
+    if (t.uses.length) parts.push(ul);
     panel.replaceChildren(...parts);
   };
   const press = (i: number) => { if (i !== on) { on = i; wake(); } };

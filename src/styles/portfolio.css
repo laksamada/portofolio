@@ -239,7 +239,7 @@ details[open] summary svg { rotate: 45deg; }
 .groups dd { margin: 0; font-weight: 520; }
 .groups button { text-decoration: underline; text-decoration-color: #c5cbd5; text-underline-offset: 5px; transition: color 160ms, text-decoration-color 160ms; }
 .groups button:hover { color: var(--blue); text-decoration-color: currentColor; }
-.groups span:not(:last-child)::after { content: ', '; white-space: pre; }
+.groups span:not(:last-child)::after { content: ', '; }
 
 /* Education, notes */
 .edu { padding-top: clamp(100px, 12vw, 190px); row-gap: 60px; }
@@ -390,7 +390,7 @@ figure { margin: 0; }
   .plot, .ax { margin-left: 50px; }
   .gl i { left: -50px; }
   .nb { transform: translate(-64px, -2.3em); font-size: 0.95rem; }
-  .groups > div { grid-template-columns: 1fr; }
+  .groups > div { grid-template-columns: minmax(0, 1fr); }
   .ed article { grid-template-columns: 1fr; }
   .ed article p:last-child { grid-column: 1; }
   .notes > h2, .notes ul { grid-column: 1 / -1; }

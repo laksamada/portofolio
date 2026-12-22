@@ -17,12 +17,15 @@ const tone = (id: string) => `--tone:${look(id).tone}`;
 const featured = projects.filter((p) => p.featured);
 const kinds = [...new Set(projects.map((p) => p.kind))];
 const icon = (n?: string) => (n ? (icons as unknown as Record<string, { path: string }>)[n]?.path : undefined);
-/* A key opens the work that used the tool. Links come from each project's own tool list, so nothing is claimed without a project behind it. */
+/* A key says what the tool is used for and links to the projects or public code that used it, when there are any. */
 interface Use { title: string; note: string; href: string }
-const usesOf = (name: string): Use[] => [
-  ...(toolLinks[name] ?? []),
-  ...projects.filter((p) => p.tools.includes(name) || p.uses.includes(name)).map((p) => ({ title: p.title, note: p.line, href: `#p-${p.id}` })),
-];
+const usesOf = (name: string): Use[] => {
+  const all = [
+    ...(toolLinks[name] ?? []),
+    ...projects.filter((p) => p.tools.includes(name) || p.uses.includes(name)).map((p) => ({ title: p.title, note: p.line, href: `#p-${p.id}` })),
+  ];
+  return all.length > 4 ? [...all.slice(0, 3), { title: `${all.length - 3} more`, note: 'See all work.', href: '#all-work' }] : all;
+};
 const keys = skills.flatMap((g) => g.tools.filter((t) => t.icon || t.key).map((t) => ({ name: t.name, use: t.use ?? '', path: icon(t.icon), word: t.key, uses: usesOf(t.name) })));
 const best = [...results].sort((a, b) => (a.place ?? 9) - (b.place ?? 9) || b.date.localeCompare(a.date)).map((c) => ({ ...c, photo: award(c.slug) ?? '' }));
 const res = (slug: string) => results.find((r) => r.slug === slug)!;
@@ -229,7 +232,7 @@ const socials = me.links;
         <section class="skills" id="skills">
           <div class="head grid">
             <h2 data-lines>Tools I work with</h2>
-            <p>Press a key to see the work behind it.</p>
+            <p>Press a key to see what I use it for.</p>
           </div>
           <div class="desk">
             <div class="keys" data-keys><canvas aria-hidden="true"></canvas></div>
@@ -246,7 +249,7 @@ const socials = me.links;
           <script is:inline type="application/json" id="keys" set:html={JSON.stringify(keys)} />
         </section>
 
-        <section class="edu grid">
+        <section class="edu grid" id="education">
           <div class="ed">
             <h2 data-lines>Education</h2>
             {education.map((e) => (

@@ -121,26 +121,43 @@ export const experience = [
 ];
 
 /*
- * Only tools found in the project code or course work. Add one by naming it here and in `uses` of a project in work.ts.
- * `icon` is a simple-icons name, `key` puts a word on the keyboard instead, neither means it is only in the list.
+ * Tools, not models. Each one was found in project or course code (review/facts/tools.json); Azure and AWS are added on the owner's word.
+ * `icon` is a simple-icons name, `key` puts a word on the keyboard instead, a bar in the word starts a second line, neither means it is only in the list.
  */
 export const skills: { group: string; tools: { name: string; icon?: string; key?: string; use?: string }[] }[] = [
-  { group: 'Languages', tools: [{ name: 'Python', icon: 'siPython', use: 'My main language' }, { name: 'C', icon: 'siC', use: 'Kernel and user programs' }, { name: 'TypeScript', icon: 'siTypescript', use: 'Web interfaces' }, { name: 'x86 assembly', key: 'asm', use: 'The parts of a kernel that C cannot reach' }, { name: 'LaTeX', icon: 'siLatex', use: 'Papers and reports' }, { name: 'SQL' }] },
-  { group: 'Machine learning', tools: [{ name: 'scikit-learn', icon: 'siScikitlearn', use: 'Baselines, folds and metrics' }, { name: 'LightGBM', key: 'LGBM', use: 'Boosted trees, usually the first strong model' }, { name: 'XGBoost', key: 'XGB', use: 'Boosted trees, as a second opinion' }, { name: 'CatBoost', key: 'Cat', use: 'Boosted trees for categories' }, { name: 'Optuna', icon: 'siOptuna', use: 'Searching for settings' }, { name: 'SHAP', key: 'SHAP', use: 'Which inputs moved a prediction' }, { name: 'RealMLP' }, { name: 'TabPFN' }] },
-  { group: 'Deep learning', tools: [{ name: 'PyTorch', icon: 'siPytorch', use: 'Training and fine-tuning' }, { name: 'TensorFlow', icon: 'siTensorflow', use: 'Running pretrained sound models' }, { name: 'ONNX', icon: 'siOnnx', use: 'Running a model without its training code' }, { name: 'CUDA', icon: 'siNvidia', use: 'Training on my own and rented graphics cards' }, { name: 'timm', key: 'timm', use: 'Pretrained image models' }, { name: 'torchaudio' }] },
-  { group: 'Images and language', tools: [{ name: 'Hugging Face', icon: 'siHuggingface', use: 'Pretrained models for text and video' }, { name: 'DINOv3', icon: 'siMeta', use: 'A vision model from Meta that I keep coming back to' }, { name: 'YOLO', icon: 'siUltralytics', use: 'Finding people and body keypoints' }, { name: 'OpenCV', icon: 'siOpencv', use: 'Preparing images and masks' }, { name: 'SAM 2.1' }, { name: 'IndoBERT' }, { name: 'Albumentations' }, { name: 'librosa' }] },
-  { group: 'Data and charts', tools: [{ name: 'pandas', icon: 'siPandas', use: 'Cleaning and exploring tables' }, { name: 'NumPy', icon: 'siNumpy', use: 'Arrays and linear algebra' }, { name: 'SciPy', icon: 'siScipy', use: 'Statistics and solvers' }, { name: 'Plotly', icon: 'siPlotly', use: 'Charts to explore' }, { name: 'Matplotlib' }, { name: 'Seaborn' }] },
-  { group: 'Systems', tools: [{ name: 'Linux', icon: 'siLinux', use: 'Where our file system tests run' }, { name: 'GNU tools', icon: 'siGnu', use: 'GCC, Make and GDB' }, { name: 'QEMU', icon: 'siQemu', use: 'A computer to break safely' }] },
-  { group: 'Web and delivery', tools: [{ name: 'Next.js', icon: 'siNextdotjs', use: 'The team’s web demo' }, { name: 'Three.js', icon: 'siThreedotjs', use: '3D scenes in the browser' }, { name: 'FastAPI', icon: 'siFastapi', use: 'Putting a model behind an address' }, { name: 'Docker', icon: 'siDocker', use: 'The same setup everywhere' }, { name: 'GitHub Actions', icon: 'siGithubactions', use: 'Checks on every change' }, { name: 'Vercel' }] },
-  { group: 'Everyday', tools: [{ name: 'Kaggle', icon: 'siKaggle', use: 'Competitions and notebooks' }, { name: 'Jupyter', icon: 'siJupyter', use: 'Exploring and explaining' }, { name: 'Git', icon: 'siGit', use: 'Every shared project' }, { name: 'GitHub', icon: 'siGithub', use: 'Code and reports' }] },
+  { group: 'AI engineering', tools: [{ name: 'Gemini API', icon: 'siGooglegemini', use: 'Embeddings and grounded answers for RAG' }, { name: 'FAISS', key: 'FAISS', use: 'Finding the right document for a question' }, { name: 'Sentence Transformers', key: 'SBERT', use: 'Embeddings and reranking for search' }, { name: 'MCP', icon: 'siModelcontextprotocol', use: 'Giving local agents tools to search documents' }, { name: 'PaddleOCR', icon: 'siPaddlepaddle', use: 'Reading text from screenshots' }, { name: 'Langfuse', key: 'Lang|fuse', use: 'Tracing model calls: tokens, time and output' }, { name: 'PEFT', key: 'LoRA', use: 'Fine-tuning language models with LoRA and QLoRA' }, { name: 'llama.cpp', key: 'llama|.cpp', use: 'Running small language models on my own PC' }, { name: 'OpenCode' }] },
+  { group: 'Cloud and delivery', tools: [{ name: 'Azure', key: 'Azure', use: 'Cloud setup for the Spotter API' }, { name: 'AWS', key: 'AWS', use: 'Cloud services, with the AI Practitioner certificate' }, { name: 'Docker', icon: 'siDocker', use: 'The same setup everywhere' }, { name: 'FastAPI', icon: 'siFastapi', use: 'Putting a model behind an address' }, { name: 'Railway', icon: 'siRailway', use: 'Hosting course project APIs' }, { name: 'Vast.ai', key: 'Vast|.ai', use: 'Renting graphics cards for training' }, { name: 'GitHub Actions' }, { name: 'Vercel' }] },
+  { group: 'Machine learning', tools: [{ name: 'PyTorch', icon: 'siPytorch', use: 'Training and fine-tuning' }, { name: 'Hugging Face', icon: 'siHuggingface', use: 'Pretrained models for text and video' }, { name: 'scikit-learn', icon: 'siScikitlearn', use: 'Baselines, folds and metrics' }, { name: 'ONNX', icon: 'siOnnx', use: 'Running a model without its training code' }, { name: 'OpenCV', icon: 'siOpencv', use: 'Preparing images, masks and video' }, { name: 'Optuna', icon: 'siOptuna', use: 'Searching for settings' }, { name: 'SHAP' }] },
+  { group: 'Data', tools: [{ name: 'pandas', icon: 'siPandas', use: 'Cleaning and exploring tables' }, { name: 'NumPy', icon: 'siNumpy', use: 'Arrays and linear algebra' }, { name: 'Polars', icon: 'siPolars', use: 'Building features from large credit tables' }, { name: 'DuckDB', icon: 'siDuckdb', use: 'SQL checks and joins on credit data' }, { name: 'PostgreSQL', icon: 'siPostgresql', use: 'Storing reports in a course app' }, { name: 'SQLite' }, { name: 'GeoPandas' }, { name: 'Plotly' }, { name: 'Matplotlib' }, { name: 'Streamlit' }] },
+  { group: 'Languages', tools: [{ name: 'Python', icon: 'siPython', use: 'My main language' }, { name: 'TypeScript', icon: 'siTypescript', use: 'Web interfaces, this site included' }, { name: 'C', icon: 'siC', use: 'Kernel and user programs' }, { name: 'LaTeX', icon: 'siLatex', use: 'Papers and reports' }, { name: 'SQL' }, { name: 'x86 assembly' }] },
+  { group: 'Web', tools: [{ name: 'React', icon: 'siReact', use: 'Dashboards and a learning game' }, { name: 'Next.js', icon: 'siNextdotjs', use: 'Web demos and dashboards' }, { name: 'Three.js', icon: 'siThreedotjs', use: '3D in the browser, like this keyboard' }, { name: 'React Native' }, { name: 'Node.js' }, { name: 'Astro' }] },
+  { group: 'Everyday', tools: [{ name: 'Kaggle', icon: 'siKaggle', use: 'Competitions and notebooks' }, { name: 'Jupyter', icon: 'siJupyter', use: 'Exploring and explaining' }, { name: 'Git', icon: 'siGit', use: 'Every shared project' }, { name: 'GitHub', icon: 'siGithub', use: 'Code and reports' }, { name: 'Linux' }, { name: 'QEMU' }, { name: 'Manim' }] },
 ];
 
-/* Extra links for the keyboard that are not projects. Real results only. */
+/* Links for the keyboard that are not project pages: the owner's public code, and a few sections here */
+const gh = 'https://github.com/laksamada/';
+const helpdesk = { title: 'IT helpdesk assistant', note: 'Answers policy questions from 31 documents and looks up tickets. Code on GitHub.', href: `${gh}assignment-helpdesk-agent-Mochamad-Fachri-Alfaridzi` };
+const faq = { title: 'Store FAQ search', note: 'Finds the closest of 59 answers and replies from it. Code on GitHub.', href: `${gh}assignment-semantic-search-Mochamad_Fachri_Alfaridzi` };
+const faces = { title: 'Face attendance app', note: 'Registers faces and marks attendance from a webcam. Code on GitHub.', href: `${gh}face-recognition` };
+const site = { title: 'This website', note: 'The code of the page you are reading, on GitHub.', href: `${gh}portofolio` };
 export const toolLinks: Record<string, { title: string; note: string; href: string }[]> = {
+  'Gemini API': [helpdesk, faq],
+  FAISS: [helpdesk, faq],
+  FastAPI: [helpdesk],
+  Docker: [helpdesk, site],
+  ONNX: [faces],
+  OpenCV: [faces],
+  'Hugging Face': [{ title: 'Honey encryption', note: 'Hides a short secret inside natural text from a language model. Code on GitHub.', href: `${gh}honey-encryption` }],
+  pandas: [{ title: 'Car data pipeline', note: 'Repairs a messy table of 205 cars. Code on GitHub.', href: `${gh}assignment-data-pipeline-Mochamad-Fachri-Alfaridzi` }],
+  TypeScript: [site],
+  'Three.js': [site],
+  Azure: [{ title: 'Spotter', note: 'Scores each second of exam video, so a proctor knows where to look first.', href: '#p-spotter' }],
+  AWS: [{ title: 'AWS Certified AI Practitioner', note: 'Listed with my other certificates.', href: '#education' }],
   Kaggle: [
     { title: 'Notebooks Expert', note: 'Ranked 1,730 of 56,406, with five bronze medals.', href: '#kaggle' },
     { title: 'Predicting Student Health Risk', note: 'Placed 10 of 3,355 teams.', href: '#kaggle' },
   ],
+  GitHub: [{ title: 'My GitHub', note: 'Course work, papers and side projects.', href: 'https://github.com/laksamada' }],
 };
 
 export const education = [
