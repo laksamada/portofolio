@@ -263,7 +263,11 @@ const socials = me.links;
           </div>
           <div class="ce">
             <h2 data-lines>Certificates</h2>
-            <ul>{certificates.map((c) => <li><b>{c.what}</b>{c.where && <span>{c.where}</span>}</li>)}</ul>
+            <ul>{certificates.map((c) => (
+              <li>{c.href
+                ? <a href={c.href} target="_blank" rel="noopener"><b>{c.what}</b><span>{c.where}</span><em>See the credential</em></a>
+                : <b>{c.what}</b>}</li>
+            ))}</ul>
           </div>
         </section>
 

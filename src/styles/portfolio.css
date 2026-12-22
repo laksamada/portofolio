@@ -250,9 +250,12 @@ details[open] summary svg { rotate: 45deg; }
 .ed article h3 { grid-row: span 2; }
 .ed article p:last-child { grid-column: 2; margin-top: 8px; }
 .ce { grid-column: 9 / -1; }
-.ce li { padding: 18px 0; border-top: 1px solid var(--line); display: grid; }
+.ce li { border-top: 1px solid var(--line); }
+.ce li > * { display: grid; padding: 18px 0; text-decoration: none; }
 .ce b { font-weight: 560; }
 .ce span { color: var(--mute); }
+.ce em { justify-self: start; margin-top: 6px; font-style: normal; color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+.ce a:hover b { color: var(--blue); }
 
 /* Contact */
 footer { background: var(--blue); color: #fff; padding: clamp(60px, 8vw, 130px) var(--gut) 26px; }

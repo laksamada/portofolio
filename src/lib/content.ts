@@ -37,7 +37,7 @@ export const facts = [
 
 /* The owner's own photos, cropped by design/photos.mjs */
 export const life = [
-  { src: 'dsi', text: 'With DSI Community ITB, medals in hand', wide: true },
+  { src: 'dsai', text: 'With DSAI Community ITB, medals in hand', wide: true },
   { src: 'gemastik', text: 'Third place in data mining at Gemastik XIX, November 2026' },
   { src: 'orientation', text: 'Department orientation with the HMIF informatics students' },
   { src: 'hology', text: 'Second place at Hology 9.0 in Malang, October 2026' },
@@ -121,7 +121,7 @@ export const toolLinks: Record<string, { title: string; note: string; href: stri
   TypeScript: [site],
   'Three.js': [site],
   Azure: [{ title: 'Spotter', note: 'Scores each second of exam video, so a proctor knows where to look first.', href: '#p-spotter' }],
-  AWS: [{ title: 'AWS Certified AI Practitioner', note: 'Listed with my other certificates.', href: '#education' }],
+  AWS: [{ title: 'AWS Certified AI Practitioner', note: 'See the badge on Credly.', href: 'https://www.credly.com/badges/d3a210da-6668-499d-a256-c9b728fd0e4a/public_url' }],
   Kaggle: [
     { title: 'Notebooks Expert', note: 'Ranked 1,730 of 56,406, with five bronze medals.', href: '#kaggle' },
     { title: 'Predicting Student Health Risk', note: 'Placed 10 of 3,355 teams.', href: '#kaggle' },
@@ -133,9 +133,9 @@ export const education: { what: string; where: string; when: string; text?: stri
   { what: 'Bachelor of Engineering, Computer Science', where: 'Institut Teknologi Bandung', when: '2025 to 2029', text: 'GPA 3.99 out of 4.00.' },
   { what: 'Senior high school, science', where: 'SMAS Bina Insani', when: '2022 to 2025' },
 ];
-export const certificates: { what: string; where?: string }[] = [
-  { what: 'AWS Certified AI Practitioner', where: 'Amazon Web Services' },
-  { what: 'SQL (Advanced)' },
+export const certificates: { what: string; where?: string; href?: string }[] = [
+  { what: 'AWS Certified AI Practitioner', where: 'Amazon Web Services, October 2026', href: 'https://www.credly.com/badges/d3a210da-6668-499d-a256-c9b728fd0e4a/public_url' },
+  { what: 'SQL (Advanced)', where: 'HackerRank', href: 'https://www.hackerrank.com/certificates/92d816c61348' },
   { what: 'SUP Max Data Scientist' },
 ];
 
