@@ -241,8 +241,9 @@ details[open] summary svg { rotate: 45deg; }
 .groups button:hover { color: var(--blue); text-decoration-color: currentColor; }
 .groups span:not(:last-child)::after { content: ', '; }
 
-/* Education, notes */
+/* Education */
 .edu { padding-top: clamp(100px, 12vw, 190px); row-gap: 60px; }
+.edu { padding-bottom: clamp(90px, 11vw, 180px); }
 .edu h2 { font-size: clamp(1.8rem, 3.2vw, 3rem); margin-bottom: 30px; }
 .ed { grid-column: 1 / span 7; }
 .ed article { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 28px; padding: 20px 0; border-top: 1px solid var(--line); }
@@ -252,13 +253,6 @@ details[open] summary svg { rotate: 45deg; }
 .ce li { padding: 18px 0; border-top: 1px solid var(--line); display: grid; }
 .ce b { font-weight: 560; }
 .ce span { color: var(--mute); }
-.notes { padding-block: clamp(100px, 12vw, 190px); row-gap: 30px; }
-.notes > h2 { grid-column: 1 / span 4; font-size: clamp(1.8rem, 3.2vw, 3rem); }
-.notes ul { grid-column: 5 / -1; }
-.notes li { display: grid; grid-template-columns: 1fr auto; gap: 4px 28px; padding: 22px 0; border-top: 1px solid var(--line); }
-.notes li:last-child { border-bottom: 1px solid var(--line); }
-.notes li p:nth-child(2) { grid-column: 1; grid-row: 2; }
-.notes li .dim { grid-column: 2; grid-row: 1; }
 
 /* Contact */
 footer { background: var(--blue); color: #fff; padding: clamp(60px, 8vw, 130px) var(--gut) 26px; }
@@ -339,9 +333,7 @@ figure { margin: 0; }
 .how ol { display: grid; grid-template-columns: repeat(2, 1fr); gap: 44px clamp(24px, 6vw, 110px); margin-top: 50px; }
 .how p { margin-top: 8px; max-width: 28em; }
 .wall { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(8px, 1vw, 16px); padding: clamp(8px, 1vw, 16px); }
-.wall img { width: 100%; height: clamp(200px, 27vw, 430px); object-fit: cover; border-radius: 8px; grid-column: span 2; }
-.wall img:nth-child(-n + 2) { grid-column: span 3; }
-.wall img:first-child { object-position: 50% 12%; }
+.wall img { width: 100%; height: clamp(250px, 34vw, 620px); object-fit: cover; object-position: 50% 30%; border-radius: 8px; grid-column: span 3; }
 
 /* Page change: the cover grows into place */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 260ms; }
@@ -394,9 +386,6 @@ figure { margin: 0; }
   .groups > div { grid-template-columns: minmax(0, 1fr); }
   .ed article { grid-template-columns: 1fr; }
   .ed article p:last-child { grid-column: 1; }
-  .notes > h2, .notes ul { grid-column: 1 / -1; }
-  .notes li { grid-template-columns: 1fr; }
-  .notes li .dim { grid-column: 1; grid-row: 3; }
   .index li:nth-child(n), .index ul.cut li { grid-column: 1 / -1; }
   .part h2 { margin-bottom: 16px; }
   .next { grid-template-columns: 1fr; grid-template-rows: auto 220px; height: auto; }

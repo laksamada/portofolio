@@ -4,7 +4,7 @@ import * as icons from 'simple-icons';
 import '@fontsource-variable/mona-sans/standard.css';
 import '../styles/portfolio.css';
 import Kaggle from '../components/Kaggle.astro';
-import { me, facts, life, projects, experience, skills, education, certificates, notes, story, habits, toolLinks, photo, pic, award, logo } from '../lib/content';
+import { me, facts, life, projects, experience, skills, education, certificates, story, habits, toolLinks, photo, pic, award, logo } from '../lib/content';
 import { results, STORY } from '../lib/results';
 import looks from '../data/pictures.json';
 
@@ -34,17 +34,17 @@ const medal = (slug: string) => {
   return { kind: 'medal', name: c.short, place: c.place, when: c.when, result: `${c.result}, ${c.host}`, text: c.text, photo: award(slug), ...(slug === 'gemastik-xix-2026' && { look: 'gemastik', logo: logo('tutwuri') }) };
 };
 const hang = {
-  face,
+  face: photo('card'),
   ribbon: ['#1238d6', '#f4f4f4'],
   onPhone: 4,
   me: { kind: 'pass', name: 'Fachri', place: null, when: 'Third semester', result: 'Computer Science, Institut Teknologi Bandung', text: me.statement, photo: '' },
   items: [
     medal('infest-usk-2026'),
-    { kind: 'pass', name: 'HMIF ITB', look: 'hmif', logo: logo('hmif'), place: null, when: 'October 2026 to now', result: 'Community and Competition Data Science Staff', text: 'Himpunan Mahasiswa Informatika', photo: '' },
+    { kind: 'pass', name: 'HMIF ITB', look: 'hmif', logo: logo('hmif'), place: null, when: 'October 2026 to now', result: 'Community and Competition Data Science Staff', text: 'Keeping the archive of competition wins and materials for other members.', photo: '' },
     medal('gemastik-xix-2026'),
-    { kind: 'pass', name: 'Arkavidia', look: 'arkavidia', logo: logo('arkavidia'), place: null, when: 'September 2026 to now', result: 'Data Science Staff', text: 'Preparing the data science competition.', photo: '' },
+    { kind: 'pass', name: 'Arkavidia', look: 'arkavidia', logo: logo('arkavidia'), place: null, when: 'September 2026 to now', result: 'Data Science Staff', text: 'Testing the problems of Datavidia, its data competition.', photo: '' },
     medal('hology-9-holomine'),
-    { kind: 'pass', name: 'GDGoC ITB', look: 'gdg', logo: logo('gdg'), place: null, when: 'May 2026 to now', result: 'AI Path Explorer', text: 'Google Developer Groups on Campus, Institut Teknologi Bandung', photo: '' },
+    { kind: 'pass', name: 'GDGoC ITB', look: 'gdg', logo: logo('gdg'), place: null, when: 'May 2026 to now', result: 'AI Path Explorer', text: 'Studying AI and machine learning with Google Developer Groups on Campus.', photo: '' },
     medal('minetoday-2026'),
   ],
 };
@@ -179,7 +179,7 @@ const socials = me.links;
         <section class="exp grid" id="experience">
           <div class="side"><div>
             <h2 data-lines>Experience</h2>
-            <p>Student organisations, an internship and teaching.</p>
+            <p>Student organisations and Kaggle.</p>
           </div></div>
           <div class="list">
             {experience.map((e, i) => (
@@ -257,28 +257,16 @@ const socials = me.links;
                 <h3>{e.where}</h3>
                 <p>{e.what}</p>
                 <p class="dim">{e.when}</p>
-                <p>{e.text}</p>
+                {e.text && <p>{e.text}</p>}
               </article>
             ))}
           </div>
           <div class="ce">
             <h2 data-lines>Certificates</h2>
-            <ul>{certificates.map((c) => <li><b>{c.what}</b><span>{c.where}</span></li>)}</ul>
+            <ul>{certificates.map((c) => <li><b>{c.what}</b>{c.where && <span>{c.where}</span>}</li>)}</ul>
           </div>
         </section>
 
-        <section class="notes grid" id="notes">
-          <h2 data-lines>Notes</h2>
-          <ul>
-            {notes.map((n) => (
-              <li>
-                <h3>{n.title}</h3>
-                <p>{n.text}</p>
-                <p class="dim">{n.when}, {n.min} minute read</p>
-              </li>
-            ))}
-          </ul>
-        </section>
       </div>
 
       <!-- ALL WORK -->
@@ -366,14 +354,14 @@ const socials = me.links;
             {story.map((t) => <p>{t}</p>)}
             <a class="btn solid" href={me.cv} target="_blank" rel="noopener"><span>Open my CV</span></a>
           </div>
-          <img src={face} alt="Portrait of Fachri, placeholder" width="900" height="1100" />
+          <img src={face} alt="Fachri in the green Informatics ITB jacket at sunset" width="900" height="1100" />
         </section>
         <section class="how">
           <h2>How I work</h2>
           <ol>{habits.map((h) => <li><h3>{h.h}</h3><p>{h.t}</p></li>)}</ol>
         </section>
         <section class="wall">
-          {['gemastik', 'hology', 'life-4', 'life-5', 'life-6'].map((n) => <img src={photo(n)} alt="" width="1400" height="960" loading="lazy" />)}
+          {[life[0], life[2]].map((l) => <img src={photo(l.src)} alt={l.text} width="1080" height="780" loading="lazy" />)}
         </section>
       </div>
     </main>
@@ -386,7 +374,7 @@ const socials = me.links;
         {socials.map((l) => (l.href ? <li><a href={l.href} target="_blank" rel="noopener">{l.label}</a></li> : <li>{l.label}, link to add</li>))}
         <li><a href={me.cv} target="_blank" rel="noopener">CV (PDF)</a></li>
       </ul>
-      <p class="small"><span>{me.name}</span><span>Draft. The portrait, some photos, notes, internship, teaching role and some duties are sample content.</span></p>
+      <p class="small"><span>{me.name}</span><span>Bandung, Indonesia</span></p>
     </footer>
     <script is:inline type="application/json" id="hang" set:html={JSON.stringify(hang)} />
   </body>

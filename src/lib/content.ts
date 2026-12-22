@@ -1,14 +1,10 @@
 /*
  * What the visitor reads, apart from the projects (work.ts) and the competitions (results.ts).
- *
- * REAL: name, education, organisations with roles and dates, certificates, Kaggle, the story, the tools.
- * DUMMY: everything marked "dummy" below. Replace it, and replace the matching files in src/assets/dummy.
+ * Facts come from the owner or from project files. Nothing here is sample content.
  */
 export { projects } from './work';
-const img = import.meta.glob<string>('../assets/dummy/*.jpg', { eager: true, query: '?url', import: 'default' });
-/* Real photos live in assets/life and are used first; the rest are placeholders. */
 const own = import.meta.glob<string>('../assets/life/*.jpg', { eager: true, query: '?url', import: 'default' });
-export const photo = (name: string) => own[`../assets/life/${name}.jpg`] ?? img[`../assets/dummy/${name}.jpg`];
+export const photo = (name: string) => own[`../assets/life/${name}.jpg`];
 const logos = import.meta.glob<string>('../assets/hang/*.png', { eager: true, query: '?url', import: 'default' });
 export const logo = (name: string) => logos[`../assets/hang/${name}.png`];
 const work = import.meta.glob<string>('../assets/work/*.jpg', { eager: true, query: '?url', import: 'default' });
@@ -36,18 +32,17 @@ export const facts = [
   { k: 'Now', v: 'Third semester, Computer Science, ITB' },
   { k: 'Also', v: 'Data science staff at Arkavidia and HMIF ITB' },
   { k: 'On Kaggle', v: 'Notebooks Expert since June 2026' },
-  { k: 'Looking for', v: 'Data science and machine learning internships' }, // dummy
+  { k: 'Based in', v: 'Bandung, Indonesia' },
 ];
 
-/* The first two are real, the others are dummy: photos of campus, teams, trips */
+/* The owner's own photos, cropped by design/photos.mjs */
 export const life = [
+  { src: 'dsi', text: 'With DSI Community ITB, medals in hand', wide: true },
   { src: 'gemastik', text: 'Third place in data mining at Gemastik XIX, November 2026' },
+  { src: 'orientation', text: 'Department orientation with the HMIF informatics students' },
   { src: 'hology', text: 'Second place at Hology 9.0 in Malang, October 2026' },
-  { src: 'life-3', text: 'A weekend away from the laptop', wide: true },
-  { src: 'life-5', text: 'The usual cafe table' },
 ];
 
-/* Organisations, roles and dates are real unless marked. The bullet points are dummy. */
 export const experience = [
   {
     role: 'Community and Competition Data Science Staff',
@@ -55,12 +50,11 @@ export const experience = [
     when: 'October 2026 to now',
     where: 'Bandung',
     points: [
-      'Hosted the final project competition of HMIF Academy on Kaggle, with 43 teams.', // real
-      'Run a weekly study session on competition data science for about thirty members.',
-      'Keep a shared list of upcoming competitions and help members find teammates.',
-      'Review notebooks before submission and collect the lessons in a short guide.',
+      'Keep the archive of competitions our members have won.',
+      'Collect the winners\u2019 slides and materials, so other members can learn from them.',
+      'Hosted the final project competition of HMIF Academy on Kaggle, with 43 teams.',
     ],
-    tags: ['Teaching', 'Kaggle', 'Community'],
+    tags: ['Data archive', 'Community', 'Kaggle'],
   },
   {
     role: 'Data Science Staff',
@@ -68,23 +62,11 @@ export const experience = [
     when: 'September 2026 to now',
     where: 'Bandung',
     points: [
-      'Prepare the data science competition: the problem, the dataset and the scoring.',
-      'Test the dataset for leaks and wrong labels before it reaches participants.',
-      'Write the starter notebook and answer questions during the event.',
+      'Test the problems of Datavidia, the data competition of Arkavidia, before participants see them.',
+      'Check that each task is correct and can be solved, and that the data does not leak the answers.',
+      'Read the rules and check that they are clear and fit the task.',
     ],
-    tags: ['Python', 'Dataset design', 'Evaluation'],
-  },
-  {
-    role: 'Data Science Intern', // dummy
-    org: 'Company name',
-    when: 'June to August 2026',
-    where: 'Jakarta',
-    points: [
-      'Built a weekly sales forecast for twelve branches and compared it with the plan the team already used.',
-      'Moved three manual reports into one scheduled job, saving about five hours a week.',
-      'Presented the results to the operations team and wrote the handover notes.',
-    ],
-    tags: ['SQL', 'Forecasting', 'Airflow'],
+    tags: ['Problem testing', 'Data leaks', 'Rules'],
   },
   {
     role: 'Notebooks Expert',
@@ -92,8 +74,8 @@ export const experience = [
     when: 'June 2026 to now',
     where: 'Online',
     points: [
-      'Ten public notebooks with 120 votes and 88 copies made by other people.', // real
-      'Five bronze medals, and a best rank of 1,538 among more than 56,000 notebook authors.', // real
+      'Ten public notebooks with 120 votes and 88 copies made by other people.',
+      'Five bronze medals, and a best rank of 1,538 among more than 56,000 notebook authors.',
     ],
     tags: ['Python', 'Writing', 'Open source'],
   },
@@ -102,22 +84,8 @@ export const experience = [
     org: 'Google Developer Groups on Campus ITB',
     when: 'May 2026 to now',
     where: 'Bandung',
-    points: [
-      'Follow the machine learning track and build a small project every month.',
-      'Gave a short talk on reading a model card before using a model.',
-    ],
-    tags: ['TensorFlow', 'Google Cloud'],
-  },
-  {
-    role: 'Teaching Assistant, Introduction to Computation', // dummy
-    org: 'Institut Teknologi Bandung',
-    when: 'February to June 2026',
-    where: 'Bandung',
-    points: [
-      'Guided two lab groups of twenty-five first-year students through Python exercises.',
-      'Wrote practice problems and marked weekly assignments.',
-    ],
-    tags: ['Python', 'Teaching'],
+    points: ['Study AI and machine learning with other members, using learning material from Google.'],
+    tags: ['AI', 'Machine learning', 'Community'],
   },
 ];
 
@@ -161,21 +129,14 @@ export const toolLinks: Record<string, { title: string; note: string; href: stri
   GitHub: [{ title: 'My GitHub', note: 'Course work, papers and side projects.', href: 'https://github.com/laksamada' }],
 };
 
-export const education = [
-  { what: 'Bachelor of Engineering, Computer Science', where: 'Institut Teknologi Bandung', when: '2025 to 2029', text: 'Courses so far: algorithms and data structures, probability and statistics, linear algebra, databases.' }, // dummy text
-  { what: 'Senior high school, science', where: 'SMAS Bina Insani', when: '2022 to 2025', text: 'Active in the mathematics and informatics clubs.' }, // dummy text
+export const education: { what: string; where: string; when: string; text?: string }[] = [
+  { what: 'Bachelor of Engineering, Computer Science', where: 'Institut Teknologi Bandung', when: '2025 to 2029', text: 'GPA 3.99 out of 4.00.' },
+  { what: 'Senior high school, science', where: 'SMAS Bina Insani', when: '2022 to 2025' },
 ];
-export const certificates = [
+export const certificates: { what: string; where?: string }[] = [
   { what: 'AWS Certified AI Practitioner', where: 'Amazon Web Services' },
-  { what: 'SQL (Advanced)', where: 'Issuer name' }, // issuer is dummy
-  { what: 'SUP Max Data Scientist', where: 'Issuer name' }, // issuer is dummy
-];
-
-/* dummy */
-export const notes = [
-  { title: 'Check your folds before you check your model', text: 'Three quick tests that catch most leaks in a new dataset.', when: 'November 2026', min: 6 },
-  { title: 'What a confusion matrix does not tell you', text: 'Why I look at twenty wrong answers before I change anything.', when: 'October 2026', min: 5 },
-  { title: 'Reading a paper in forty minutes', text: 'The order I read in, and the questions I write down first.', when: 'August 2026', min: 4 },
+  { what: 'SQL (Advanced)' },
+  { what: 'SUP Max Data Scientist' },
 ];
 
 /* The longer story on the About page. Facts only; rewrite it in your own words. */

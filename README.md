@@ -14,20 +14,18 @@ npm run build    # type check and production build
 
 | What | Where |
 | --- | --- |
-| Name, contact, experience, skills, certificates, notes | `src/lib/content.ts` |
+| Name, contact, experience, skills, certificates | `src/lib/content.ts` |
 | Projects | `src/lib/work.ts` |
 | Competitions | `src/data/competitions.json` and `src/lib/results.ts` |
 | Kaggle rank and activity | `src/data/kaggle.json` |
 | Project pictures | `src/assets/work/`, texts in `src/data/pictures.json` |
-| Portrait and photo strip | `src/assets/dummy/`, keep the file names |
-
-Lines marked `dummy` are sample content and still need the real text.
+| Portrait and photo strip | `src/assets/life/`, listed in `src/lib/content.ts` |
 
 ## Work on it
 
-`main` is always ready to deploy. Small edits go straight to `main`; bigger ones use a short branch such as `feat/notes` and a pull request.
+`main` is always ready to deploy. Small edits go straight to `main`; bigger ones use a short branch such as `feat/new-section` and a pull request.
 
-Commits are short and semantic: `feat: add notes page`, `fix: menu on phones`, `content: update experience`, `chore: bump astro`.
+Commits are short and semantic: `feat: add project page`, `fix: menu on phones`, `content: update experience`, `chore: bump astro`.
 
 ## Deploy
 
