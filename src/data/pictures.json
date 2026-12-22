@@ -18,7 +18,7 @@
   {
     "id": "scripts",
     "tone": "#25130d",
-    "coverAlt": "The letter for the sound nga drawn large in seven Indonesian scripts, with the identical Jawi and Pegon letters in red.",
+    "coverAlt": "The letter nga drawn large in seven Indonesian scripts. Five sit on dark brown, and the identical Jawi and Pegon letters stand side by side on a red panel.",
     "detailAlt": "A seven by seven grid of cross-validation results. Correct counts fill the diagonal, and two red squares show 10 Jawi images read as Pegon and 23 Pegon images read as Jawi.",
     "detailCaption": "In cross-validation, 33 of the 75 mistakes were Jawi and Pegon mixed up.",
     "credit": "Lampung letter redrawn from [Lam nga.png](https://commons.wikimedia.org/wiki/File:Lam_nga.png) by N219, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Other letters are set in Noto fonts, SIL Open Font License."
@@ -34,8 +34,8 @@
   {
     "id": "spotter",
     "tone": "#17245a",
-    "coverAlt": "Illustration of a lecture hall with simple 3D figures sitting an exam, each in a thin box with a score, and one figure touching a smartwatch marked as needing a look.",
-    "detailAlt": "Two line charts of the average cheating score per second. Using a smartwatch rises to 0.95 while checking a watch stays low. Repeated peeking rises less and drops to 0.37, under the 0.39 line, at second 11.",
+    "coverAlt": "Illustration of a lecture hall with simple 3D figures sitting an exam, each in a thin box with a score. The nearest figure is touching a smartwatch and is marked 0.86, needs a look.",
+    "detailAlt": "Two line charts of the average cheating score per second. Using a smartwatch rises to 0.95 while checking a watch stays low. Repeated peeking rises less and drops to 0.37, under the 0.39 line, at second 11, while looking around stays low.",
     "detailCaption": "The model separates smartwatch use from checking a watch clearly, but repeated peeking is harder to catch.",
     "credit": ""
   },
