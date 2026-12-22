@@ -6,10 +6,14 @@
  */
 export { projects } from './work';
 const img = import.meta.glob<string>('../assets/dummy/*.jpg', { eager: true, query: '?url', import: 'default' });
-export const photo = (name: string) => img[`../assets/dummy/${name}.jpg`];
+/* Real photos live in assets/life and are used first; the rest are placeholders. */
+const own = import.meta.glob<string>('../assets/life/*.jpg', { eager: true, query: '?url', import: 'default' });
+export const photo = (name: string) => own[`../assets/life/${name}.jpg`] ?? img[`../assets/dummy/${name}.jpg`];
+const logos = import.meta.glob<string>('../assets/hang/*.png', { eager: true, query: '?url', import: 'default' });
+export const logo = (name: string) => logos[`../assets/hang/${name}.png`];
 const work = import.meta.glob<string>('../assets/work/*.jpg', { eager: true, query: '?url', import: 'default' });
 export const pic = (name: string) => work[`../assets/work/${name}.jpg`];
-/* Real award photos and certificates, with signatures and staff numbers blurred. */
+/* Certificates */
 const awards = import.meta.glob<string>('../assets/awards/*.jpg', { eager: true, query: '?url', import: 'default' });
 export const award = (slug: string) => awards[`../assets/awards/${slug}.jpg`];
 
@@ -34,10 +38,10 @@ export const facts = [
   { k: 'Looking for', v: 'Data science and machine learning internships' }, // dummy
 ];
 
-/* dummy: photos of campus, teams, trips */
+/* The first two are real, the others are dummy: photos of campus, teams, trips */
 export const life = [
-  { src: 'life-1', text: 'Working on a course project with friends', wide: true },
-  { src: 'life-2', text: 'Presenting in a competition final' },
+  { src: 'gemastik', text: 'Third place in data mining at Gemastik XIX, November 2026' },
+  { src: 'hology', text: 'Second place at Hology 9.0 in Malang, October 2026' },
   { src: 'life-3', text: 'A weekend away from the laptop', wide: true },
   { src: 'life-5', text: 'The usual cafe table' },
 ];
@@ -94,7 +98,7 @@ export const experience = [
   },
   {
     role: 'AI Path Explorer',
-    org: 'Google Developer Student Club ITB',
+    org: 'Google Developer Groups on Campus ITB',
     when: 'May 2026 to now',
     where: 'Bandung',
     points: [

@@ -4,12 +4,14 @@ import * as icons from 'simple-icons';
 import '@fontsource-variable/mona-sans/standard.css';
 import '../styles/portfolio.css';
 import Kaggle from '../components/Kaggle.astro';
-import { me, facts, life, projects, experience, skills, education, certificates, notes, story, habits, toolLinks, photo, pic, award } from '../lib/content';
+import { me, facts, life, projects, experience, skills, education, certificates, notes, story, habits, toolLinks, photo, pic, award, logo } from '../lib/content';
 import { results, STORY } from '../lib/results';
 import looks from '../data/pictures.json';
 
 const face = photo('face');
 const look = (id: string) => looks.find((l) => l.id === id) ?? { tone: '#0f1217', coverAlt: '', detailAlt: '', detailCaption: '', credit: '' };
+/* Credits are written with [text](address) links */
+const linked = (s: string) => s.replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 const tone = (id: string) => `--tone:${look(id).tone}`;
 
 const featured = projects.filter((p) => p.featured);
@@ -26,7 +28,7 @@ const best = [...results].sort((a, b) => (a.place ?? 9) - (b.place ?? 9) || b.da
 const res = (slug: string) => results.find((r) => r.slug === slug)!;
 const medal = (slug: string) => {
   const c = res(slug);
-  return { kind: 'medal', name: c.short, place: c.place, when: c.when, result: `${c.result}, ${c.host}`, text: c.text, photo: award(slug) };
+  return { kind: 'medal', name: c.short, place: c.place, when: c.when, result: `${c.result}, ${c.host}`, text: c.text, photo: award(slug), ...(slug === 'gemastik-xix-2026' && { look: 'gemastik', logo: logo('tutwuri') }) };
 };
 const hang = {
   face,
@@ -35,11 +37,11 @@ const hang = {
   me: { kind: 'pass', name: 'Fachri', place: null, when: 'Third semester', result: 'Computer Science, Institut Teknologi Bandung', text: me.statement, photo: '' },
   items: [
     medal('infest-usk-2026'),
-    { kind: 'pass', name: 'HMIF ITB', place: null, when: 'October 2026 to now', result: 'Community and Competition Data Science Staff', text: 'Himpunan Mahasiswa Informatika', photo: '', color: '#1238d6' },
+    { kind: 'pass', name: 'HMIF ITB', look: 'hmif', logo: logo('hmif'), place: null, when: 'October 2026 to now', result: 'Community and Competition Data Science Staff', text: 'Himpunan Mahasiswa Informatika', photo: '' },
     medal('gemastik-xix-2026'),
-    { kind: 'pass', name: 'Arkavidia', place: null, when: 'September 2026 to now', result: 'Data Science Staff', text: 'Preparing the data science competition.', photo: '', color: '#101318' },
+    { kind: 'pass', name: 'Arkavidia', look: 'arkavidia', logo: logo('arkavidia'), place: null, when: 'September 2026 to now', result: 'Data Science Staff', text: 'Preparing the data science competition.', photo: '' },
     medal('hology-9-holomine'),
-    { kind: 'pass', name: 'GDSC ITB', place: null, when: 'May 2026 to now', result: 'AI Path Explorer', text: 'Google Developer Student Club ITB', photo: '', color: '#e4e8ef', ink: '#101318' },
+    { kind: 'pass', name: 'GDGoC ITB', look: 'gdg', logo: logo('gdg'), place: null, when: 'May 2026 to now', result: 'AI Path Explorer', text: 'Google Developer Groups on Campus, Institut Teknologi Bandung', photo: '' },
     medal('minetoday-2026'),
   ],
 };
@@ -321,14 +323,14 @@ const socials = me.links;
               </dl>
             </header>
             <img class="cover" data-cover-target src={pic(p.id)} alt={l.coverAlt} width="1400" height="960" loading="lazy" />
-            {l.credit && <p class="credit">{l.credit}</p>}
+            {l.credit && <p class="credit" set:html={linked(l.credit)} />}
             <section class="part grid"><h2>The problem</h2><p class="big">{p.problem}</p></section>
             <section class="part grid"><h2>{p.solo ? 'What I did' : 'What we did'}</h2><div>{p.approach.map((t) => <p>{t}</p>)}</div></section>
-            <section class:list={['duo', 'grid', !p.chart && 'one']}>
-              <figure class="see">
+            <section class:list={['duo', 'grid', !(p.chart && l.detailAlt) && 'one']}>
+              {l.detailAlt && <figure class="see">
                 <img src={pic(`${p.id}-2`)} alt={l.detailAlt} width="1680" height="1152" loading="lazy" />
                 <figcaption>{l.detailCaption}</figcaption>
-              </figure>
+              </figure>}
               {p.chart && (
                 <figure class="bars">
                   <figcaption>{p.chart.title}</figcaption>
@@ -367,7 +369,7 @@ const socials = me.links;
           <ol>{habits.map((h) => <li><h3>{h.h}</h3><p>{h.t}</p></li>)}</ol>
         </section>
         <section class="wall">
-          {['life-1', 'life-4', 'life-2', 'life-5', 'life-6'].map((n) => <img src={photo(n)} alt="" width="1400" height="960" loading="lazy" />)}
+          {['gemastik', 'hology', 'life-4', 'life-5', 'life-6'].map((n) => <img src={photo(n)} alt="" width="1400" height="960" loading="lazy" />)}
         </section>
       </div>
     </main>
@@ -380,7 +382,7 @@ const socials = me.links;
         {socials.map((l) => (l.href ? <li><a href={l.href} target="_blank" rel="noopener">{l.label}</a></li> : <li>{l.label}, link to add</li>))}
         <li>CV, file to add</li>
       </ul>
-      <p class="small"><span>{me.name}</span><span>Draft. The portrait and life photos, notes, email, internship, teaching role and some duties are sample content.</span></p>
+      <p class="small"><span>{me.name}</span><span>Draft. The portrait, some photos, notes, email, internship, teaching role and some duties are sample content.</span></p>
     </footer>
     <script is:inline type="application/json" id="hang" set:html={JSON.stringify(hang)} />
   </body>

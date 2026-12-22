@@ -1,10 +1,82 @@
 [
   {
     "id": "paddy",
-    "tone": "#16281f",
-    "coverAlt": "",
+    "tone": "#12302b",
+    "coverAlt": "Satellite view of villages and farmland, with the fields the model predicted as paddy coloured yellow to the right of a slanted white line.",
+    "detailAlt": "One satellite landscape cut into five upright bands with a score under each: 0.92, 0.89, 0.73, 0.70 and 0.87. Two yellow squares on the fourth band show neighbouring training images sharing half their area.",
+    "detailCaption": "The model was tested on one band at a time, and its overlap score ranged from 0.70 to 0.92 depending on the area.",
+    "credit": "Satellite images: Setiadi et al. 2026, [Mendeley Data](https://data.mendeley.com/datasets/g7vkrjr8dn), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Joined and recoloured."
+  },
+  {
+    "id": "nosleep",
+    "tone": "#0d1430",
+    "coverAlt": "The nOSleep desktop with four icons, an open terminal window and a taskbar, set in a pixel art city at night with a sleepy owl holding a coffee cup.",
+    "detailAlt": "Two pixel art towers at night with an owl between them. The left tower has 503 lit windows for memory pages in use, and the right tower has 19 after the desktop was closed.",
+    "detailCaption": "Closing the desktop gave 484 of its memory pages back to the system, while the shell and two clocks kept running.",
+    "credit": ""
+  },
+  {
+    "id": "scripts",
+    "tone": "#25130d",
+    "coverAlt": "The letter for the sound nga drawn large in seven Indonesian scripts, with the identical Jawi and Pegon letters in red.",
+    "detailAlt": "A seven by seven grid of cross-validation results. Correct counts fill the diagonal, and two red squares show 10 Jawi images read as Pegon and 23 Pegon images read as Jawi.",
+    "detailCaption": "In cross-validation, 33 of the 75 mistakes were Jawi and Pegon mixed up.",
+    "credit": "Lampung letter redrawn from [Lam nga.png](https://commons.wikimedia.org/wiki/File:Lam_nga.png) by N219, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Other letters are set in Noto fonts, SIL Open Font License."
+  },
+  {
+    "id": "mirra",
+    "tone": "#6b2810",
+    "coverAlt": "A large shaggy dog, a person and a small standing dog on grass, covered with the coloured labels MIRRA gave them: most of the large dog in orange, the person in yellow, and the small dog in a mix of blue and wrong orange.",
+    "detailAlt": "Four pictures from one video: the first frame with the given outlines, a later frame with the correct outlines, the same frame with label copying, which finds only a small patch of the large dog, and with MIRRA, which finds most of it. Overlap with the correct outlines for label copying and MIRRA: large dog 3 and 64 percent, person 82 and 95 percent, small dog 1 and 29 percent.",
+    "detailCaption": "One frame picked to show a gain, using the ConvNeXt-S image model: MIRRA recovers most of the large dog but still mislabels much of the small one.",
+    "credit": "Video frames and correct outlines: [DAVIS 2017](https://davischallenge.org/), Pont-Tuset et al., sequence dogs-jump. Faces blurred, colours added."
+  },
+  {
+    "id": "spotter",
+    "tone": "#17245a",
+    "coverAlt": "Illustration of a lecture hall with simple 3D figures sitting an exam, each in a thin box with a score, and one figure touching a smartwatch marked as needing a look.",
+    "detailAlt": "Two line charts of the average cheating score per second. Using a smartwatch rises to 0.95 while checking a watch stays low. Repeated peeking rises less and drops to 0.37, under the 0.39 line, at second 11.",
+    "detailCaption": "The model separates smartwatch use from checking a watch clearly, but repeated peeking is harder to catch.",
+    "credit": ""
+  },
+  {
+    "id": "birds",
+    "tone": "#14251d",
+    "coverAlt": "Four tall photographs side by side with names: a brown and white Javan munia, a red bird-of-paradise with its wing raised, a sooty-headed bulbul against blue sky, and a blurred yellow bird named Unknown.",
     "detailAlt": "",
     "detailCaption": "",
+    "credit": "Photos, cropped: [Javan munia](https://commons.wikimedia.org/wiki/File:Lonchura_leucogastroides_466357224.jpg) by Jason Alexander, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Red bird-of-paradise](https://commons.wikimedia.org/wiki/File:Red_Bird-of-paradise.jpg) by Joshua Bergmark, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), sky tinted. [Sooty-headed bulbul](https://commons.wikimedia.org/wiki/File:Sooty_headed_bulbul_%28Pycnonotus_aurigaster_aurigaster_%29_-_Flickr_-_Lip_Kee.jpg) by Lip Kee, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). [Javan banded pitta](https://commons.wikimedia.org/wiki/File:Javan_Banded_Pitta_0A2A2005.jpg) by JJ Harrison, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), blurred to stand for unknown."
+  },
+  {
+    "id": "water",
+    "tone": "#123c50",
+    "coverAlt": "Aerial photo of dried riverbeds in the Mojave Desert, with a deep blue band below where thin stripes of dry land crowd together on the left and disappear towards the right.",
+    "detailAlt": "Three horizontal strips holding 2,196 thin lines, one per river area, sorted by predicted risk. Orange lines, which fell far below normal, are dense in the first strip (345 of 732), sparse in the second (92 of 732) and absent in the third.",
+    "detailCaption": "All 2,196 river areas in one typical test month, sorted by predicted risk: most that fell far below normal sit near the top.",
+    "credit": "Photo by Patrick Robert Doyle on [Unsplash](https://unsplash.com/photos/brown-and-gray-rocky-mountain-during-daytime-qTcUTVeO-dk). It shows the Mojave Desert, not a river from the data."
+  },
+  {
+    "id": "modules",
+    "tone": "#1d2b45",
+    "coverAlt": "Three stacks of the same 17 cloth-bound books, one per example student, each stacked in a different order with the best match on top.",
+    "detailAlt": "An invented student's message about wanting a chatbot, five example quiz scores, and a stack of five books: Generative AI, Prompt engineering, Natural language processing, Python and AI automation.",
+    "detailCaption": "An invented student: the message and the quiz scores decide which five of the 17 modules come first.",
     "credit": ""
+  },
+  {
+    "id": "economy",
+    "tone": "#2c2522",
+    "coverAlt": "Three newspaper-like columns made of 1,526 small bars for negative, neutral and positive headlines, mostly red, near black and teal, with some bars in the wrong colour.",
+    "detailAlt": "The Indonesian word Turun, meaning falling, set very large across a pale and a red half. It opens two invented headlines: one about today's rupiah rate, marked neutral, and one about weak exports and layoffs, marked negative.",
+    "detailCaption": "The same word can open a plain market report or bad news, so the model has to read the whole headline.",
+    "credit": ""
+  },
+  {
+    "id": "spoof",
+    "tone": "#123b3a",
+    "coverAlt": "An old painted shop mannequin head on dark green, between the two file names screen_088 and mannequin_042.",
+    "detailAlt": "A block of 1,357 small mannequin tiles that were kept, above five rows of 295 tiles that were taken out of the original 1,652. Orange tiles, copies of pictures filed under more than one class, fill most of the removed rows.",
+    "detailCaption": "Each tile is one training image, and orange marks every copy of the 132 pictures that were filed under more than one class.",
+    "credit": "Photo by Phillip Pessar on [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vintage_Mannequin_Head_-_Miami_Florida_2022.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), background removed."
   }
 ]
