@@ -364,6 +364,7 @@ const socials = me.links;
             <h1>About me</h1>
             <p class="big">{me.role}</p>
             {story.map((t) => <p>{t}</p>)}
+            <a class="btn solid" href={me.cv} target="_blank" rel="noopener"><span>Open my CV</span></a>
           </div>
           <img src={face} alt="Portrait of Fachri, placeholder" width="900" height="1100" />
         </section>
@@ -383,9 +384,9 @@ const socials = me.links;
       <p class="mail"><button type="button" data-copy={me.email}><span>{me.email}</span></button><em data-copied role="status"></em></p>
       <ul>
         {socials.map((l) => (l.href ? <li><a href={l.href} target="_blank" rel="noopener">{l.label}</a></li> : <li>{l.label}, link to add</li>))}
-        <li>CV, file to add</li>
+        <li><a href={me.cv} target="_blank" rel="noopener">CV (PDF)</a></li>
       </ul>
-      <p class="small"><span>{me.name}</span><span>Draft. The portrait, some photos, notes, email, internship, teaching role and some duties are sample content.</span></p>
+      <p class="small"><span>{me.name}</span><span>Draft. The portrait, some photos, notes, internship, teaching role and some duties are sample content.</span></p>
     </footer>
     <script is:inline type="application/json" id="hang" set:html={JSON.stringify(hang)} />
   </body>

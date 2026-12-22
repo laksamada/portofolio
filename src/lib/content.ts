@@ -23,7 +23,8 @@ export const me = {
   role: 'Computer Science student at Institut Teknologi Bandung, working in data science and machine learning.',
   statement:
     'I study Computer Science at ITB and work with images, sound, text and tables. This year that meant satellite photos, bird calls, old Indonesian scripts, and a small operating system.',
-  email: 'your.email@example.com',
+  email: 'laksamada.dev@gmail.com',
+  cv: '/Mochamad_Fachri_Alfaridzi_CV.pdf', // public/, made from the owner's CV source
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mochamad-fachri-alfaridzi/' },
     { label: 'GitHub', href: 'https://github.com/laksamada' },
