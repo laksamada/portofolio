@@ -1,0 +1,119 @@
+---
+import k from '../data/kaggle.json';
+
+const DAY = 86400000;
+const n = (v: number) => v.toLocaleString('en-US');
+const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/* Rank over time. A smaller number is better, so the axis runs upwards to first place. */
+const from = Date.parse(k.rankFrom);
+const lo = 1500;
+const hi = 2000;
+const X = (i: number) => (i / (k.ranks.length - 1)) * 100;
+const Y = (r: number) => ((r - lo) / (hi - lo)) * 100;
+const line = k.ranks.map((r, i) => `${i ? 'L' : 'M'}${X(i).toFixed(2)},${Y(r).toFixed(2)}`).join('');
+const top = k.ranks.indexOf(Math.min(...k.ranks));
+const months = k.ranks.map((_, i) => new Date(from + i * DAY)).flatMap((d, i) => (d.getUTCDate() === 1 ? [{ x: X(i), m: M[d.getUTCMonth()] }] : []));
+
+/* A year of days, one column per week, Monday first */
+const acts = new Map(k.activity.split(' ').map((s) => [`20${s.slice(0, 2)}-${s.slice(2, 4)}-${s.slice(4, 6)}`, Number(s.slice(7))]));
+const end = Date.parse('2026-12-22');
+const start = end - 364 * DAY;
+const pad = (new Date(start).getUTCDay() + 6) % 7;
+const days = Array.from({ length: 365 }, (_, i) => {
+  const d = new Date(start + i * DAY);
+  const v = acts.get(d.toISOString().slice(0, 10)) ?? 0;
+  return { v, col: Math.floor((i + pad) / 7) + 1, row: ((i + pad) % 7) + 1, label: `${d.getUTCDate()} ${M[d.getUTCMonth()]}`, first: d.getUTCDate() === 1, m: M[d.getUTCMonth()] };
+});
+const level = (v: number) => (v === 0 ? 0 : v < 3 ? 1 : v < 8 ? 2 : v < 15 ? 3 : 4);
+const active = days.filter((d) => d.v).length;
+---
+
+<section class="kag" id="kaggle">
+  <div class="head grid">
+    <h2 data-lines>On Kaggle</h2>
+    <p>{k.tier}, ranked {n(k.rank)} of {n(k.of)}. <a href={k.url} target="_blank" rel="noopener">See the profile</a></p>
+  </div>
+
+  <figure class="rank" data-rank={JSON.stringify({ from: k.rankFrom, ranks: k.ranks, lo, hi })}>
+    <figcaption>Notebook ranking since June 2026</figcaption>
+    <div class="plot">
+      {[1500, 1600, 1700, 1800, 1900].map((r) => <span class="gl" style={`top:${Y(r)}%`}><i>{n(r)}</i></span>)}
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={line} vector-effect="non-scaling-stroke" /></svg>
+      <span class="pt" style={`left:${X(top)}%;top:${Y(k.best)}%`}></span>
+      <span class="nb" style={`left:${X(top)}%;top:${Y(k.best)}%`}>Best rank, {n(k.best)} on {k.bestOn}</span>
+      <span class="cur" hidden><b></b></span>
+    </div>
+    <div class="ax" aria-hidden="true">{months.map((m) => <span style={`left:${m.x}%`}>{m.m}</span>)}</div>
+  </figure>
+
+  <figure class="year">
+    <figcaption>{active} active days in the past year <span data-day></span></figcaption>
+    <div class="scroll" tabindex="0" role="img" aria-label={`Calendar of Kaggle activity over the past year, ${active} active days. The busiest stretches are January, June and October.`}>
+      <div class="cal">
+        {days.map((d) => <i class={`l${level(d.v)}`} style={`grid-area:${d.row}/${d.col}`} data-d={`${d.label}, ${d.v || 'no'} ${d.v === 1 ? 'action' : 'actions'}`}></i>)}
+        {days.filter((d) => d.first).map((d) => <span style={`grid-area:8/${d.col}/9/span 4`}>{d.m}</span>)}
+      </div>
+    </div>
+  </figure>
+
+  <div class="lists grid">
+    <div>
+      <h3>Best placements</h3>
+      <ol>{k.placements.map((p) => <li><span>{p.name}</span><b>{n(p.place)} <small>of {n(p.teams)}</small></b></li>)}</ol>
+    </div>
+    <div>
+      <h3>Most liked notebooks</h3>
+      <ol>{k.notebooks.map((b) => <li><span>{b.name}</span><b>{b.votes} <small>votes</small></b></li>)}</ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  const fig = document.querySelector<HTMLElement>('[data-rank]')!;
+  const { from, ranks, lo, hi } = JSON.parse(fig.dataset.rank!) as { from: string; ranks: number[]; lo: number; hi: number };
+  const plot = fig.querySelector<HTMLElement>('.plot')!;
+  const cur = fig.querySelector<HTMLElement>('.cur')!;
+  const note = fig.querySelector<HTMLElement>('.nb')!;
+  const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+  let at = ranks.length - 1;
+  const show = (i: number) => {
+    at = Math.max(0, Math.min(ranks.length - 1, i));
+    const x = (at / (ranks.length - 1)) * 100;
+    cur.hidden = false;
+    note.hidden = true;
+    cur.style.left = `${x}%`;
+    cur.style.setProperty('--y', `${((ranks[at] - lo) / (hi - lo)) * 100}%`);
+    cur.classList.toggle('flip', x > 70);
+    cur.firstElementChild!.textContent = `${ranks[at].toLocaleString('en-US')} on ${fmt.format(new Date(Date.parse(from) + at * 86400000))}`;
+  };
+  const hide = () => { cur.hidden = true; note.hidden = false; };
+  const read = (e: PointerEvent) => { const r = plot.getBoundingClientRect(); show(Math.round(((e.clientX - r.left) / r.width) * (ranks.length - 1))); };
+  plot.addEventListener('pointermove', read);
+  plot.addEventListener('pointerdown', read);
+  plot.addEventListener('pointerleave', hide);
+  plot.tabIndex = 0;
+  plot.setAttribute('role', 'slider');
+  plot.setAttribute('aria-label', 'Notebook ranking by day');
+  plot.setAttribute('aria-valuemin', String(Math.min(...ranks)));
+  plot.setAttribute('aria-valuemax', String(Math.max(...ranks)));
+  plot.setAttribute('aria-valuenow', String(ranks[at]));
+  plot.addEventListener('keydown', (e) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1, PageDown: -14, PageUp: 14 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    show(at + step);
+    plot.setAttribute('aria-valuenow', String(ranks[at]));
+    plot.setAttribute('aria-valuetext', cur.textContent!);
+  });
+  plot.addEventListener('blur', hide);
+
+  const day = document.querySelector<HTMLElement>('[data-day]')!;
+  const cal = document.querySelector<HTMLElement>('.cal')!;
+  const tell = (e: Event) => { day.textContent = (e.target as HTMLElement).dataset?.d ?? ''; };
+  cal.addEventListener('pointerover', tell);
+  cal.addEventListener('pointerdown', tell);
+  cal.addEventListener('pointerleave', () => { day.textContent = ''; });
+  const sc = document.querySelector<HTMLElement>('.year .scroll')!;
+  sc.scrollLeft = sc.scrollWidth;
+</script>

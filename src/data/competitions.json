@@ -1,0 +1,11 @@
+[
+  {"slug":"findit-2026","title":"Data Analytics Competition, FIND IT! 2026","organizer":"KMTETI, Fakultas Teknik Universitas Gadjah Mada","date":"2026-05-16","placement":null,"team":null},
+  {"slug":"omahti-2026","title":"Data Science & Artificial Intelligence, OmahTI Academy 2026","organizer":"OmahTI, Ilmu Komputer Universitas Gadjah Mada","date":"2026-07","placement":1,"team":"baru pertama kali nyoba data"},
+  {"slug":"gemastik-xix-2026","title":"Gemastik XIX 2026, Division III: Data Mining","organizer":"Ministry of Higher Education, Science, and Technology (Pusat Prestasi Nasional)","date":"2026-09","placement":3,"team":null},
+  {"slug":"minetoday-2026","title":"MineToday, IT Today 2026","organizer":"Himpunan Mahasiswa Ilmu Komputer, IPB University","date":"2026-10","placement":1,"team":"psi-1"},
+  {"slug":"spss-2026","title":"SMILE Machine Learning Competition, SPSS 2026","organizer":"Himpunan Mahasiswa Statistika, BINUS University","date":"2026-10-10","placement":1,"team":"psi-1"},
+  {"slug":"infest-usk-2026","title":"Data Science, INFEST XII 2026","organizer":"Himpunan Mahasiswa Informatika, Universitas Syiah Kuala","date":"2026-10-20","placement":1,"team":"DoaAyahIbu"},
+  {"slug":"schematics-2026","title":"Data Science Schematics 2026","organizer":"Himpunan Mahasiswa Teknik Informatika, Institut Teknologi Sepuluh Nopember","date":"2026-11","placement":4,"team":null},
+  {"slug":"ifest-unpad-2026","title":"Data Analysis Competition, IFEST 2026","organizer":"Himatif FMIPA, Universitas Padjadjaran","date":null,"placement":1,"team":null},
+  {"slug":"hology-9-holomine","title":"HoloMine (Data Mining), Hology 9.0","organizer":"Fakultas Ilmu Komputer, Universitas Brawijaya","date":null,"placement":2,"team":null}
+]

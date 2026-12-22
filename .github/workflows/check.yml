@@ -1,0 +1,20 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the same image that Railway builds
+        run: docker build -t site .
+      - name: Start it and open the pages
+        run: |
+          docker run -d -e PORT=9000 -p 9000:9000 site
+          sleep 3
+          curl -fsS localhost:9000/ | grep -q "Fachri"
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:9000/missing)" = 404

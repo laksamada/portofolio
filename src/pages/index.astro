@@ -1,0 +1,391 @@
+---
+/* The whole site: one document with several views, switched by src/scripts/main.ts. */
+import * as icons from 'simple-icons';
+import '@fontsource-variable/mona-sans/standard.css';
+import '../styles/portfolio.css';
+import Kaggle from '../components/Kaggle.astro';
+import { me, facts, life, projects, experience, skills, education, certificates, notes, story, habits, toolLinks, photo, pic, award } from '../lib/content';
+import { results, STORY } from '../lib/results';
+import looks from '../data/pictures.json';
+
+const face = photo('face');
+const look = (id: string) => looks.find((l) => l.id === id) ?? { tone: '#0f1217', coverAlt: '', detailAlt: '', detailCaption: '', credit: '' };
+const tone = (id: string) => `--tone:${look(id).tone}`;
+
+const featured = projects.filter((p) => p.featured);
+const kinds = [...new Set(projects.map((p) => p.kind))];
+const icon = (n?: string) => (n ? (icons as unknown as Record<string, { path: string }>)[n]?.path : undefined);
+/* A key opens the work that used the tool. Links come from each project's own tool list, so nothing is claimed without a project behind it. */
+interface Use { title: string; note: string; href: string }
+const usesOf = (name: string): Use[] => [
+  ...(toolLinks[name] ?? []),
+  ...projects.filter((p) => p.tools.includes(name) || p.uses.includes(name)).map((p) => ({ title: p.title, note: p.line, href: `#p-${p.id}` })),
+];
+const keys = skills.flatMap((g) => g.tools.filter((t) => t.icon || t.key).map((t) => ({ name: t.name, use: t.use ?? '', path: icon(t.icon), word: t.key, uses: usesOf(t.name) })));
+const best = [...results].sort((a, b) => (a.place ?? 9) - (b.place ?? 9) || b.date.localeCompare(a.date)).map((c) => ({ ...c, photo: award(c.slug) ?? '' }));
+const res = (slug: string) => results.find((r) => r.slug === slug)!;
+const medal = (slug: string) => {
+  const c = res(slug);
+  return { kind: 'medal', name: c.short, place: c.place, when: c.when, result: `${c.result}, ${c.host}`, text: c.text, photo: award(slug) };
+};
+const hang = {
+  face,
+  ribbon: ['#1238d6', '#f4f4f4'],
+  onPhone: 4,
+  me: { kind: 'pass', name: 'Fachri', place: null, when: 'Third semester', result: 'Computer Science, Institut Teknologi Bandung', text: me.statement, photo: '' },
+  items: [
+    medal('infest-usk-2026'),
+    { kind: 'pass', name: 'HMIF ITB', place: null, when: 'October 2026 to now', result: 'Community and Competition Data Science Staff', text: 'Himpunan Mahasiswa Informatika', photo: '', color: '#1238d6' },
+    medal('gemastik-xix-2026'),
+    { kind: 'pass', name: 'Arkavidia', place: null, when: 'September 2026 to now', result: 'Data Science Staff', text: 'Preparing the data science competition.', photo: '', color: '#101318' },
+    medal('hology-9-holomine'),
+    { kind: 'pass', name: 'GDSC ITB', place: null, when: 'May 2026 to now', result: 'AI Path Explorer', text: 'Google Developer Student Club ITB', photo: '', color: '#e4e8ef', ink: '#101318' },
+    medal('minetoday-2026'),
+  ],
+};
+const socials = me.links;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fachri Alfaridzi</title>
+    <meta name="description" content={me.role} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="robots" content="noindex" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar" data-bar>
+      <a class="name" href="#home">{me.short}</a>
+      <nav aria-label="Main" id="menu" data-menu>
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#about-me">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button type="button" class="burger" aria-expanded="false" aria-controls="menu" data-burger>Menu</button>
+    </header>
+
+    <main id="main">
+      <!-- HOME -->
+      <div data-view="home">
+        <section class="hero" data-hero id="top">
+          <canvas aria-hidden="true"></canvas>
+          <div class="low">
+            <h1>{me.name}</h1>
+            <p class="role">{me.role}</p>
+            <div class="acts">
+              <a class="btn solid" href="#all-work"><span>See all work</span></a>
+              <a class="btn" href="#contact"><span>Get in touch</span></a>
+              <button class="link" type="button" data-open>What is hanging here?</button>
+            </div>
+          </div>
+          <aside data-panel hidden aria-live="polite">
+            <div class="ctl">
+              <button type="button" data-prev>Previous</button>
+              <button type="button" data-next>Next</button>
+              <button type="button" data-close>Close</button>
+            </div>
+            <h2></h2>
+            <p class="res"></p>
+            <p class="text"></p>
+            <p class="meta"></p>
+            <img alt="" width="1000" height="600" src={face} />
+          </aside>
+        </section>
+
+        <section class="intro grid" id="about">
+          <p class="say" data-fill>{me.statement}</p>
+          <dl class="facts" data-rise>
+            {facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
+          </dl>
+        </section>
+
+        <section class="life" aria-label="Photos">
+          <ul data-strip tabindex="0">
+            {life.map((l) => (
+              <li class:list={[l.wide && 'wide']}>
+                <figure>
+                  <img src={photo(l.src)} alt={l.text} width="1400" height="960" loading="lazy" draggable="false" />
+                  <figcaption>{l.text}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+          <div class="arrows">
+            <button type="button" data-back aria-label="Previous photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" /></svg></button>
+            <button type="button" data-fwd aria-label="Next photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7" /></svg></button>
+          </div>
+        </section>
+
+        <section class="work" id="work">
+          <div class="head grid">
+            <h2 data-lines>Selected work</h2>
+            <p>Each one opens into the full story: the problem, what we tried, what came out and where it still fails.</p>
+          </div>
+          <div class="stack">
+            {featured.slice(0, 2).map((p) => (
+              <article style={tone(p.id)} data-card>
+                <a href={`#p-${p.id}`} data-cover={p.id}>
+                  <div class="txt">
+                    <h3>{p.title}</h3>
+                    <p class="line">{p.line}</p>
+                    <p class="proof">{p.event}</p>
+                    <p class="tools">{p.tools.join(', ')}</p>
+                    <span class="go">Read the story</span>
+                  </div>
+                  <div class="pic"><img src={pic(`${p.id}-p`)} alt={look(p.id).coverAlt} width="1200" height="1320" loading="lazy" /></div>
+                </a>
+              </article>
+            ))}
+          </div>
+          <div class="trio grid">
+            {featured.slice(2).map((p, i) => (
+              <a href={`#p-${p.id}`} data-cover={p.id}>
+                <div class="pic"><img src={pic(i === 1 ? `${p.id}-p` : p.id)} alt={look(p.id).coverAlt} width="1680" height="1152" loading="lazy" /></div>
+                <div class="cap">
+                  <h3>{p.title}</h3>
+                  <p>{p.line}</p>
+                  <p class="dim">{p.event}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+          <ul class="rest">
+            {projects.filter((p) => !p.featured).map((p) => (
+              <li>
+                <a href={`#p-${p.id}`} data-cover={p.id}>
+                  <img src={pic(p.id)} alt="" width="1400" height="960" loading="lazy" />
+                  <b>{p.title}</b>
+                  <span>{p.line}</span>
+                  <em>{p.event}</em>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="more"><a class="btn solid" href="#all-work"><span>See all work</span></a></p>
+        </section>
+
+        <section class="exp grid" id="experience">
+          <div class="side"><div>
+            <h2 data-lines>Experience</h2>
+            <p>Student organisations, an internship and teaching.</p>
+          </div></div>
+          <div class="list">
+            {experience.map((e, i) => (
+              <details open={i < 2}>
+                <summary>
+                  <span class="r">{e.role}</span>
+                  <span class="o">{e.org}</span>
+                  <span class="w">{e.when}</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                </summary>
+                <div class="body">
+                  <ul>{e.points.map((t) => <li>{t}</li>)}</ul>
+                  <p class="tags">{e.tags.map((t) => <span>{t}</span>)}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section class="wins" id="competitions">
+          <div class="grid">
+            <div class="show" aria-hidden="true">
+              {best.map((c, i) => <div class:list={[i === 0 && 'on']}>{c.photo ? <img src={c.photo} alt="" width="1280" height="600" loading="lazy" /> : <p>Certificate on its way</p>}</div>)}
+            </div>
+            <div class="list">
+              <h2 data-lines>Competitions</h2>
+              <p class="sub">Nine data competitions in 2026, five first places.</p>
+              <ol>
+                {best.map((c, i) => (
+                  <li>
+                    <button type="button" data-win={i} aria-expanded={i === 0 ? 'true' : 'false'}>
+                      <span class="pl">{c.ord}</span>
+                      <span class="nm">{c.short}</span>
+                      <span class="wh">{c.when}</span>
+                    </button>
+                    <div class="fold"><div>
+                      <p>{c.text}</p>
+                      <p class="dim">{c.field} at {c.host}{c.team && `, team ${c.team}`}</p>
+                      {STORY[c.slug] && <p><a href={`#p-${STORY[c.slug]}`}>Read the story</a></p>}
+                    </div></div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <Kaggle />
+
+        <section class="skills" id="skills">
+          <div class="head grid">
+            <h2 data-lines>Tools I work with</h2>
+            <p>Press a key to see the work behind it.</p>
+          </div>
+          <div class="desk">
+            <div class="keys" data-keys><canvas aria-hidden="true"></canvas></div>
+            <div class="uses" data-uses aria-live="polite"></div>
+          </div>
+          <dl class="groups">
+            {skills.map((g) => (
+              <div>
+                <dt>{g.group}</dt>
+                <dd>{g.tools.map((t) => <span>{t.icon || t.key ? <button type="button" data-tool={t.name}>{t.name}</button> : t.name}</span>)}</dd>
+              </div>
+            ))}
+          </dl>
+          <script is:inline type="application/json" id="keys" set:html={JSON.stringify(keys)} />
+        </section>
+
+        <section class="edu grid">
+          <div class="ed">
+            <h2 data-lines>Education</h2>
+            {education.map((e) => (
+              <article>
+                <h3>{e.where}</h3>
+                <p>{e.what}</p>
+                <p class="dim">{e.when}</p>
+                <p>{e.text}</p>
+              </article>
+            ))}
+          </div>
+          <div class="ce">
+            <h2 data-lines>Certificates</h2>
+            <ul>{certificates.map((c) => <li><b>{c.what}</b><span>{c.where}</span></li>)}</ul>
+          </div>
+        </section>
+
+        <section class="notes grid" id="notes">
+          <h2 data-lines>Notes</h2>
+          <ul>
+            {notes.map((n) => (
+              <li>
+                <h3>{n.title}</h3>
+                <p>{n.text}</p>
+                <p class="dim">{n.when}, {n.min} minute read</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <!-- ALL WORK -->
+      <div data-view="all-work" hidden>
+        <section class="index">
+          <h1>All work</h1>
+          <div class="filter" role="group" aria-label="Filter projects">
+            <button type="button" data-kind="" aria-pressed="true">Everything</button>
+            {kinds.map((k) => <button type="button" data-kind={k} aria-pressed="false">{k}</button>)}
+          </div>
+          <ul>
+            {projects.map((p) => (
+              <li data-of={p.kind}>
+                <a href={`#p-${p.id}`} data-cover={p.id}>
+                  <div class="pic"><img src={pic(p.id)} alt="" width="1400" height="960" loading="lazy" /></div>
+                  <h2>{p.title}</h2>
+                  <p>{p.line}</p>
+                  <p class="dim">{p.event}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <!-- PROJECTS -->
+      {projects.map((p, i) => {
+        const next = projects[(i + 1) % projects.length];
+        const bars = p.chart?.bars ?? [];
+        const top = Math.max(1e-9, ...bars.map((b) => b[1]));
+        const l = look(p.id);
+        return (
+          <article data-view={`p-${p.id}`} class="case" style={tone(p.id)} hidden>
+            <header class="grid">
+              <a class="back" href="#all-work">All work</a>
+              <h1>{p.title}</h1>
+              <p class="line">{p.line}</p>
+              <dl>
+                <div><dt>Made for</dt><dd>{p.event}</dd></div>
+                <div><dt>When</dt><dd>{p.when}</dd></div>
+                <div><dt>My part</dt><dd>{p.role}</dd></div>
+                <div><dt>Team</dt><dd>{p.team}</dd></div>
+                <div><dt>Built with</dt><dd>{p.tools.join(', ')}</dd></div>
+                {p.method && <div><dt>Method name</dt><dd>{p.method}</dd></div>}
+              </dl>
+            </header>
+            <img class="cover" data-cover-target src={pic(p.id)} alt={l.coverAlt} width="1400" height="960" loading="lazy" />
+            {l.credit && <p class="credit">{l.credit}</p>}
+            <section class="part grid"><h2>The problem</h2><p class="big">{p.problem}</p></section>
+            <section class="part grid"><h2>{p.solo ? 'What I did' : 'What we did'}</h2><div>{p.approach.map((t) => <p>{t}</p>)}</div></section>
+            <section class:list={['duo', 'grid', !p.chart && 'one']}>
+              <figure class="see">
+                <img src={pic(`${p.id}-2`)} alt={l.detailAlt} width="1680" height="1152" loading="lazy" />
+                <figcaption>{l.detailCaption}</figcaption>
+              </figure>
+              {p.chart && (
+                <figure class="bars">
+                  <figcaption>{p.chart.title}</figcaption>
+                  {bars.map(([name, v], n) => (
+                    <div class:list={['row', n === bars.length - 1 && 'last']}>
+                      <span>{name}</span>
+                      <i style={`--w:${(v / top) * 100}%`}></i>
+                      <b>{v.toLocaleString('en-US')}{p.chart!.unit}</b>
+                    </div>
+                  ))}
+                </figure>
+              )}
+            </section>
+            <section class="part grid"><h2>What came out</h2><div><p class="big">{p.result}</p>{p.note && <p class="mind">{p.note}</p>}{p.link && <p class="mind"><a href={p.link.href} target="_blank" rel="noopener">{p.link.label}</a></p>}<dl class="fig">{p.figures.map(([n, l]) => <div><dt>{l}</dt><dd>{n}</dd></div>)}</dl></div></section>
+            <section class="part grid"><h2>{p.solo ? 'What I learned' : 'What we learned'}</h2><div><p>{p.learned}</p></div></section>
+            <a class="next" href={`#p-${next.id}`} data-cover={next.id} style={tone(next.id)}>
+              <span><small>Next project</small>{next.title}</span>
+              <img src={pic(next.id)} alt="" width="1400" height="960" loading="lazy" />
+            </a>
+          </article>
+        );
+      })}
+
+      <!-- ABOUT -->
+      <div data-view="about-me" class="me" hidden>
+        <section class="grid first">
+          <div>
+            <h1>About me</h1>
+            <p class="big">{me.role}</p>
+            {story.map((t) => <p>{t}</p>)}
+          </div>
+          <img src={face} alt="Portrait of Fachri, placeholder" width="900" height="1100" />
+        </section>
+        <section class="how">
+          <h2>How I work</h2>
+          <ol>{habits.map((h) => <li><h3>{h.h}</h3><p>{h.t}</p></li>)}</ol>
+        </section>
+        <section class="wall">
+          {['life-1', 'life-4', 'life-2', 'life-5', 'life-6'].map((n) => <img src={photo(n)} alt="" width="1400" height="960" loading="lazy" />)}
+        </section>
+      </div>
+    </main>
+
+    <footer id="contact">
+      <h2>Contact</h2>
+      <p class="ask">For internships, projects or a competition team, email works best.</p>
+      <p class="mail"><button type="button" data-copy={me.email}><span>{me.email}</span></button><em data-copied role="status"></em></p>
+      <ul>
+        {socials.map((l) => (l.href ? <li><a href={l.href} target="_blank" rel="noopener">{l.label}</a></li> : <li>{l.label}, link to add</li>))}
+        <li>CV, file to add</li>
+      </ul>
+      <p class="small"><span>{me.name}</span><span>Draft. The portrait and life photos, notes, email, internship, teaching role and some duties are sample content.</span></p>
+    </footer>
+    <script is:inline type="application/json" id="hang" set:html={JSON.stringify(hang)} />
+  </body>
+</html>
+
+<script>
+  import '../scripts/main';
+</script>
